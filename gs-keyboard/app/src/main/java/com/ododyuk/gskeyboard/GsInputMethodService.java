@@ -11,7 +11,8 @@ import android.widget.TextView;
 public class GsInputMethodService extends InputMethodService {
     private final StringBuilder burst = new StringBuilder();
     private final HandlerHolder handlerHolder = new HandlerHolder();
-    private boolean correctionEnabled = true;
+    // Safe default: never rewrite ordinary @ characters until the user enables correction.
+    private boolean correctionEnabled = false;
     private TextView status;
 
     private static class HandlerHolder {
@@ -29,10 +30,10 @@ public class GsInputMethodService extends InputMethodService {
         panel.addView(status);
 
         Button toggle = new Button(this);
-        toggle.setText("Correction: ON (tap to toggle)");
+        toggle.setText("Correction: OFF (tap to enable)");
         toggle.setOnClickListener(v -> {
             correctionEnabled = !correctionEnabled;
-            toggle.setText(correctionEnabled ? "Correction: ON (tap to toggle)" : "Correction: OFF (tap to toggle)");
+            toggle.setText(correctionEnabled ? "Correction: ON (tap to disable)" : "Correction: OFF (tap to enable)");
         });
         panel.addView(toggle);
 
